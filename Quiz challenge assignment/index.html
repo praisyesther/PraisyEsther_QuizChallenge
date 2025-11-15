@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gradient Candy — Quiz Challenge</title>
+
+  <!-- Google font (works when online) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🍭</div>
+        <div>
+          <h1>Gradient Candy Quiz</h1>
+          <p class="tagline">Bright. Fast. Fun. — Answer, score, repeat!</p>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-item">
+          <div class="label">Score</div>
+          <div id="score" class="value">0</div>
+        </div>
+        <div class="hud-item">
+          <div class="label">Question</div>
+          <div id="qcount" class="value">0 / 0</div>
+        </div>
+        <div class="hud-item timer-wrap" title="Time left">
+          <div class="label">Time</div>
+          <div id="time" class="value">--</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Start Screen -->
+      <section id="startScreen" class="card center-screen">
+        <h2>Ready for a candy-coloured challenge?</h2>
+        <p class="muted">Click <strong>Start</strong>, answer quickly & get time bonuses.</p>
+
+        <div class="controls-row">
+          <input id="playerName" placeholder="Your name (optional)" />
+          <button id="startBtn" class="btn primary">Start</button>
+        </div>
+
+        <div class="small muted">Tip: use keys 1–4 to answer. Press <strong>N</strong> to skip.</div>
+      </section>
+
+      <!-- Game Screen -->
+      <section id="gameScreen" class="hidden">
+        <div class="card question-card">
+          <div class="timer-bar" aria-hidden="true">
+            <div id="timerBar" class="timer-bar-fill"></div>
+          </div>
+
+          <h2 id="questionText" class="question">Question will appear here</h2>
+
+          <div id="choices" class="choices" role="list" aria-live="polite"></div>
+
+          <div class="row between">
+            <button id="nextBtn" class="btn ghost">Next ▶</button>
+            <div class="progress-grid" id="progressGrid" aria-hidden="true"></div>
+          </div>
+
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Game Over -->
+      <section id="endScreen" class="card center-screen hidden">
+        <h2>Game Over 🎉</h2>
+        <p class="muted">Well played <span id="playerLabel">Guest</span>!</p>
+        <p class="large">Final score: <strong id="finalScore">0</strong></p>
+        <div class="controls-row">
+          <button id="playAgainBtn" class="btn primary">Play Again</button>
+          <button id="backBtn" class="btn ghost">Home</button>
+        </div>
+        <div class="small muted">High score stored in your browser.</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Made with sugar & gradients — editable questions in <code>script.js</code></small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
